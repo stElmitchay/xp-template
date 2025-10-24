@@ -1,0 +1,153 @@
+/* Desktop Styles */
+.desktop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: var(--taskbar-height);
+  background-image: url('/images/bliss.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: var(--z-desktop);
+  overflow: hidden;
+}
+
+.desktopIcons {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--desktop-icon-size));
+  grid-auto-rows: var(--desktop-icon-size);
+  grid-auto-flow: column;
+  gap: 8px;
+  align-content: start;
+}
+
+/* Desktop Icon */
+.desktopIcon {
+  width: var(--desktop-icon-size);
+  height: var(--desktop-icon-size);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 8px 4px;
+  cursor: pointer;
+  user-select: none;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: background-color 0.1s ease;
+}
+
+.desktopIcon:hover {
+  background-color: rgba(0, 120, 215, 0.3);
+  border: 1px solid rgba(0, 120, 215, 0.5);
+}
+
+.desktopIcon.selected {
+  background-color: rgba(0, 120, 215, 0.4);
+  border: 1px dotted #fff;
+}
+
+.iconImage {
+  width: var(--desktop-icon-img-size);
+  height: var(--desktop-icon-img-size);
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.5));
+}
+
+.iconLabel {
+  margin-top: 4px;
+  color: #fff;
+  font-size: 11px;
+  text-align: center;
+  word-wrap: break-word;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+  max-width: 100%;
+  line-height: 1.2;
+}
+
+/* Selection Box */
+.selectionBox {
+  position: absolute;
+  border: 1px solid rgba(0, 120, 215, 0.8);
+  background-color: rgba(0, 120, 215, 0.1);
+  pointer-events: none;
+  z-index: calc(var(--z-desktop) + 1);
+}
+
+/* Landscape Block (for phones in landscape) */
+.landscapeBlock {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #000;
+  color: #fff;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: calc(var(--z-boot) + 2);
+  padding: 32px;
+  text-align: center;
+}
+
+.landscapeBlock.visible {
+  display: flex;
+}
+
+.landscapeBlockContent {
+  max-width: 400px;
+}
+
+.landscapeBlockTitle {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.landscapeBlockMessage {
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.landscapeBlockButton {
+  background: #f0f0f0;
+  border: 1.5px solid #6d6d6d;
+  border-radius: 3px;
+  padding: 6px 16px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.landscapeBlockButton:hover {
+  background: #fff;
+}
+
+.landscapeBlockButton:active {
+  background: #d4d0c8;
+  border-color: #fff;
+}
+
+/* Mobile Wallpaper */
+@media (max-width: 768px) {
+  .desktop {
+    background-image: url('/images/blissMobile.webp');
+  }
+
+  .desktopIcons {
+    padding: 12px;
+    gap: 4px;
+  }
+}

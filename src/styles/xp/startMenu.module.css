@@ -1,0 +1,186 @@
+/* Start Menu Styles */
+.startMenu {
+  position: fixed;
+  bottom: var(--taskbar-height);
+  left: 0;
+  width: 335px;
+  height: 455px;
+  background: var(--xp-bg-main);
+  border: 2px solid #0054e3;
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+  z-index: var(--z-startmenu);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  contain: paint;
+}
+
+.startMenu.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+}
+
+/* Start Menu Header */
+.startMenuHeader {
+  height: 52px;
+  background: linear-gradient(90deg, #0039a9 0%, #0054e3 50%, #0039a9 100%);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  border-bottom: 2px solid #133a9e;
+}
+
+.userProfile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.userAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 3px;
+  border: 2px solid #fff;
+}
+
+.userName {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+}
+
+/* Start Menu Content */
+.startMenuContent {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.startMenuLeft {
+  width: 50%;
+  background: #fff;
+  border-right: 1px solid #ccc;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.startMenuRight {
+  width: 50%;
+  background: #d3e5fa;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+/* Menu Items */
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background-color 0.1s;
+  border: 1px solid transparent;
+}
+
+.menuItem:hover {
+  background: #3c8cf5;
+  border-color: #0054e3;
+}
+
+.menuItem:hover .menuItemText {
+  color: #fff;
+}
+
+.menuItemIcon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.menuItemText {
+  flex: 1;
+  color: #000;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.menuDivider {
+  height: 1px;
+  background: #ccc;
+  margin: 4px 0;
+}
+
+/* Start Menu Footer */
+.startMenuFooter {
+  height: 44px;
+  background: linear-gradient(90deg, #0039a9 0%, #0054e3 50%, #0039a9 100%);
+  border-top: 1px solid #133a9e;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 12px;
+  gap: 8px;
+}
+
+.footerButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.footerButton:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.footerButtonIcon {
+  width: 16px;
+  height: 16px;
+}
+
+.footerButtonText {
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+}
+
+/* Section Labels */
+.sectionLabel {
+  padding: 8px 12px 4px;
+  color: #5a5a5a;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+  .startMenu {
+    width: 100%;
+    max-width: 320px;
+    height: 400px;
+  }
+
+  .menuItemText {
+    font-size: 12px;
+  }
+}
