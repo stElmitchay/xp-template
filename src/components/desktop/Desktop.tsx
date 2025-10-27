@@ -9,27 +9,27 @@ import styles from '@/styles/xp/desktop.module.css';
 
 const DESKTOP_ICONS = [
   {
+    id: 'session',
+    label: '$ session',
+    icon: '/icons/session.svg',
+    programName: 'session',
+  },
+  {
+    id: 'blockchain',
+    label: '$ blockchain',
+    icon: '/icons/blockchain.svg',
+    programName: 'blockchain',
+  },
+  {
     id: 'about',
-    label: 'About Me',
-    icon: '/images/about.webp',
+    label: '$ about',
+    icon: '/icons/about.svg',
     programName: 'about',
   },
   {
-    id: 'resume',
-    label: 'My Resume',
-    icon: '/images/resume.webp',
-    programName: 'resume',
-  },
-  {
-    id: 'projects',
-    label: 'My Projects',
-    icon: '/images/projects.webp',
-    programName: 'projects',
-  },
-  {
     id: 'contact',
-    label: 'Contact Me',
-    icon: '/images/contact.webp',
+    label: '$ contact',
+    icon: '/icons/contact.svg',
     programName: 'contact',
   },
 ];

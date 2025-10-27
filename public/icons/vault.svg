@@ -1,0 +1,19 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Vault/Safe icon -->
+  <rect x="12" y="16" width="40" height="36" rx="2" stroke="currentColor" stroke-width="2" fill="none"/>
+
+  <!-- Lock circle -->
+  <circle cx="32" cy="34" r="10" stroke="currentColor" stroke-width="2" fill="none"/>
+  <circle cx="32" cy="34" r="6" stroke="currentColor" stroke-width="1.5" fill="none"/>
+  <circle cx="32" cy="34" r="2" fill="currentColor"/>
+
+  <!-- Lock indicators -->
+  <line x1="28" y1="30" x2="26" y2="28" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="36" y1="30" x2="38" y2="28" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="36" y1="38" x2="38" y2="40" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="28" y1="38" x2="26" y2="40" stroke="currentColor" stroke-width="1.5"/>
+
+  <!-- Hinge -->
+  <rect x="10" y="24" width="2" height="8" fill="currentColor"/>
+  <rect x="10" y="36" width="2" height="8" fill="currentColor"/>
+</svg>

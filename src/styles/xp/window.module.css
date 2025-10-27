@@ -1,22 +1,49 @@
-/* Window Styles */
+/* Premium Terminal Window Styles */
 .window {
   position: absolute;
-  background: var(--xp-bg-main);
-  border: 2px solid #284ffd;
-  border-radius: 8px 8px 0 0;
-  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+  background: rgba(22, 27, 34, 0.95);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: var(--border-width) solid var(--terminal-border);
+  border-radius: var(--border-radius);
+  box-shadow:
+    0 8px 32px var(--terminal-shadow-elevated),
+    0 0 0 1px rgba(88, 214, 141, 0.1),
+    inset 0 0 60px rgba(88, 214, 141, 0.02);
   display: flex;
   flex-direction: column;
   min-width: 200px;
   min-height: 150px;
   overflow: hidden;
   z-index: var(--z-window);
-  transition: opacity 0.2s ease;
+  transition: all var(--transition-base);
+  position: relative;
+}
+
+/* Subtle scanline effect on windows */
+.window::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.02) 0px,
+    rgba(0, 0, 0, 0.02) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.3;
 }
 
 .window.minimized {
   opacity: 0;
   pointer-events: none;
+  transform: scale(0.95);
 }
 
 .window.maximized {
@@ -28,34 +55,58 @@
 }
 
 .window.focused {
-  border-color: #284ffd;
+  border-color: var(--terminal-border-bright);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(88, 214, 141, 0.2),
+    0 0 40px rgba(88, 214, 141, 0.15),
+    inset 0 0 60px rgba(88, 214, 141, 0.03);
   z-index: calc(var(--z-window) + 10);
 }
 
 .window.inactive {
-  border-color: #3d7bff;
+  border-color: var(--terminal-border-dim);
+  opacity: 0.9;
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(88, 214, 141, 0.05);
 }
 
-/* Title Bar */
+/* Premium Title Bar */
 .titleBar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 30px;
-  background: linear-gradient(180deg, var(--xp-blue-gradient-end) 0%, var(--xp-blue-gradient-start) 100%);
-  padding: 0 4px 0 8px;
+  height: 40px;
+  background: var(--gradient-elevated);
+  border-bottom: 1px solid var(--terminal-border-dim);
+  padding: 0 var(--spacing-md);
   cursor: move;
   user-select: none;
+  position: relative;
+  z-index: 10;
+}
+
+.titleBar::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--gradient-border);
+  opacity: 0.3;
 }
 
 .window.inactive .titleBar {
-  background: linear-gradient(180deg, #7a96df 0%, #5280cb 100%);
+  background: rgba(22, 27, 34, 0.5);
+  border-bottom-color: rgba(88, 214, 141, 0.1);
 }
 
 .titleBarLeft {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--spacing-sm);
   flex: 1;
   min-width: 0;
 }
@@ -64,79 +115,111 @@
   width: 16px;
   height: 16px;
   flex-shrink: 0;
+  filter: brightness(0) saturate(100%) invert(71%) sepia(36%) saturate(586%) hue-rotate(93deg) brightness(95%) contrast(89%);
+  opacity: 0.9;
 }
 
 .titleBarText {
-  color: #fff;
-  font-size: 11px;
+  color: var(--terminal-text);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  letter-spacing: 0.3px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.window.inactive .titleBarText {
+  color: var(--terminal-text-dim);
+  text-shadow: none;
 }
 
 .titleBarButtons {
   display: flex;
-  gap: 2px;
+  gap: var(--spacing-sm);
   flex-shrink: 0;
 }
 
 .titleBarButton {
-  width: 21px;
-  height: 21px;
+  width: 28px;
+  height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #d4d0c8;
-  border: 1px solid #fff;
-  border-bottom-color: #6d6d6d;
-  border-right-color: #6d6d6d;
+  background: rgba(88, 214, 141, 0.05);
+  border: 1px solid var(--terminal-border-dim);
+  border-radius: var(--border-radius-sm);
   cursor: pointer;
+  font-family: var(--font-mono);
   font-size: 14px;
   font-weight: 600;
-  color: #000;
+  color: var(--terminal-text);
   user-select: none;
-  transition: all 0.05s;
-}
-
-.titleBarButton:hover {
-  background: #e8e4dc;
-}
-
-.titleBarButton:active {
-  background: #c0beb8;
-  border-color: #6d6d6d;
-  border-bottom-color: #fff;
-  border-right-color: #fff;
-}
-
-.titleBarButton.minimize {
-  font-size: 20px;
-  line-height: 10px;
-  padding-bottom: 8px;
-}
-
-.titleBarButton.maximize {
-  font-size: 16px;
-}
-
-.titleBarButton.close {
-  font-weight: 700;
-  font-size: 13px;
-}
-
-/* Window Content */
-.windowContent {
-  flex: 1;
-  overflow: auto;
-  background: #fff;
+  transition: all var(--transition-fast);
   position: relative;
 }
 
-/* Resize Handles */
+.titleBarButton:hover {
+  background: rgba(88, 214, 141, 0.12);
+  border-color: var(--terminal-border);
+  box-shadow: 0 0 12px rgba(88, 214, 141, 0.15);
+  transform: translateY(-1px);
+}
+
+.titleBarButton:active {
+  background: rgba(88, 214, 141, 0.08);
+  transform: translateY(0);
+}
+
+.titleBarButton.minimize::after {
+  content: '−';
+  font-size: 18px;
+}
+
+.titleBarButton.maximize::after {
+  content: '□';
+  font-size: 14px;
+}
+
+.titleBarButton.close {
+  border-color: rgba(248, 81, 73, 0.3);
+  color: var(--terminal-red);
+}
+
+.titleBarButton.close::after {
+  content: '×';
+  font-size: 20px;
+}
+
+.titleBarButton.close:hover {
+  background: rgba(248, 81, 73, 0.15);
+  border-color: var(--terminal-red);
+  box-shadow: 0 0 12px rgba(248, 81, 73, 0.25);
+  color: var(--terminal-red);
+}
+
+/* Enhanced Window Content */
+.windowContent {
+  flex: 1;
+  overflow: auto;
+  background: var(--terminal-bg);
+  position: relative;
+  color: var(--terminal-text);
+  font-family: var(--font-mono);
+}
+
+/* Premium Resize Handles */
 .resizeHandle {
   position: absolute;
   z-index: 10;
+  background: transparent;
+  transition: background var(--transition-fast);
+}
+
+.resizeHandle:hover {
+  background: var(--terminal-glow);
 }
 
 .resizeHandle.n {
@@ -169,6 +252,17 @@
   width: 12px;
   height: 12px;
   cursor: se-resize;
+}
+
+.resizeHandle.se::after {
+  content: '⌟';
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  color: var(--terminal-border);
+  font-size: 10px;
+  pointer-events: none;
+  opacity: 0.6;
 }
 
 .resizeHandle.s {
@@ -218,6 +312,7 @@
 
   .titleBar {
     cursor: default;
+    height: 44px;
   }
 
   .resizeHandle {

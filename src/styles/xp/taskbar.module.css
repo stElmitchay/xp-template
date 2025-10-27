@@ -1,38 +1,60 @@
-/* Taskbar Styles */
+/* Terminal Status Bar Styles */
 .taskbar {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
   height: var(--taskbar-height);
-  background: linear-gradient(180deg, #245edb 0%, #3f8cf3 10%, #245edb 100%);
-  border-top: 2px solid #133a9e;
+  background: var(--terminal-bg-lighter);
+  border-top: 2px solid var(--terminal-border);
   display: flex;
   align-items: stretch;
   z-index: var(--z-taskbar);
   user-select: none;
+  box-shadow: 0 -2px 15px rgba(0, 255, 65, 0.2);
+  font-family: var(--font-mono);
 }
 
-/* Start Button */
+/* Start Button / Command Menu */
 .startButton {
-  width: 100px;
+  min-width: 120px;
   height: 100%;
-  background: url('/images/start-button.webp') no-repeat center;
-  background-size: contain;
+  background: var(--terminal-bg-accent);
   border: none;
+  border-right: 1px solid var(--terminal-border);
   cursor: pointer;
   position: relative;
   flex-shrink: 0;
-  transition: filter 0.1s;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  color: var(--terminal-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.startButton::before {
+  content: '$ ';
+  margin-right: 4px;
+  color: var(--terminal-text-bright);
+}
+
+.startButton::after {
+  content: 'loggerheads';
+  text-shadow: 0 0 10px currentColor;
 }
 
 .startButton:hover {
-  filter: brightness(1.1);
+  background: var(--terminal-bg-lighter);
+  box-shadow: inset 0 0 15px rgba(0, 255, 65, 0.2);
 }
 
 .startButton:active,
 .startButton.active {
-  filter: brightness(0.9);
+  background: var(--terminal-bg);
+  box-shadow: inset 0 0 20px rgba(0, 255, 65, 0.3);
 }
 
 /* Program Items Container */
@@ -40,127 +62,209 @@
   flex: 1;
   display: flex;
   align-items: center;
-  gap: 3px;
-  padding: 0 4px;
+  gap: 6px;
+  padding: 0 8px;
   overflow-x: auto;
   overflow-y: hidden;
 }
 
 .programItems::-webkit-scrollbar {
-  height: 0;
+  height: 4px;
 }
 
-/* Program Item */
+.programItems::-webkit-scrollbar-track {
+  background: var(--terminal-bg);
+}
+
+.programItems::-webkit-scrollbar-thumb {
+  background: var(--terminal-border-dim);
+  border-radius: 2px;
+}
+
+/* Program Item / Active Terminal */
 .programItem {
-  min-width: 140px;
-  max-width: 180px;
-  height: 24px;
+  min-width: 160px;
+  max-width: 200px;
+  height: 28px;
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 0 6px;
-  background: linear-gradient(180deg, #3c8cf5 0%, #2563d4 100%);
-  border: 1px solid #0d3896;
-  border-radius: 2px;
+  gap: 8px;
+  padding: 0 10px;
+  background: var(--terminal-bg);
+  border: 1px solid var(--terminal-border-dim);
   cursor: pointer;
   user-select: none;
-  transition: all 0.1s;
+  transition: all 0.2s ease;
   flex-shrink: 0;
+  position: relative;
+}
+
+.programItem::before {
+  content: '>';
+  color: var(--terminal-text-dim);
+  font-family: var(--font-mono);
+  font-size: 12px;
 }
 
 .programItem:hover {
-  background: linear-gradient(180deg, #4a9aff 0%, #2f70e0 100%);
+  background: var(--terminal-bg-accent);
+  border-color: var(--terminal-border);
+  box-shadow: 0 0 10px rgba(0, 255, 65, 0.2);
 }
 
 .programItem.active {
-  background: linear-gradient(180deg, #1d4db5 0%, #1a3d8f 100%);
-  border-color: #0d2870;
-  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.3);
+  background: var(--terminal-bg-accent);
+  border-color: var(--terminal-border);
+  box-shadow: 0 0 15px rgba(0, 255, 65, 0.3), inset 0 0 10px rgba(0, 255, 65, 0.1);
+}
+
+.programItem.active::before {
+  color: var(--terminal-text);
+  animation: blink 1.5s infinite;
 }
 
 .programItemIcon {
   width: 16px;
   height: 16px;
   flex-shrink: 0;
+  filter: brightness(0) saturate(100%) invert(71%) sepia(86%) saturate(2048%) hue-rotate(78deg) brightness(102%) contrast(101%);
 }
 
 .programItemText {
   flex: 1;
-  color: #fff;
-  font-size: 11px;
-  font-weight: 600;
+  color: var(--terminal-text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
 }
 
-/* System Tray */
+.programItem.active .programItemText {
+  color: var(--terminal-text-bright);
+  text-shadow: 0 0 5px currentColor;
+}
+
+/* System Tray / Status Indicators */
 .systemTray {
-  width: 80px;
+  min-width: 200px;
   height: 100%;
-  background: url('/images/system-tray.webp') no-repeat center;
-  background-size: cover;
+  background: var(--terminal-bg-accent);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 8px;
-  border-left: 1px solid #0d3896;
+  padding: 0 12px;
+  border-left: 1px solid var(--terminal-border);
   flex-shrink: 0;
+  gap: 12px;
 }
 
 .trayIcons {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
 }
 
 .trayIcon {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   cursor: pointer;
-  opacity: 0.9;
-  transition: opacity 0.15s;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+  transition: all 0.2s ease;
+  filter: brightness(0) saturate(100%) invert(71%) sepia(86%) saturate(2048%) hue-rotate(78deg) brightness(102%) contrast(101%);
+  position: relative;
 }
 
 .trayIcon:hover {
-  opacity: 1;
+  filter: brightness(0) saturate(100%) invert(71%) sepia(86%) saturate(2048%) hue-rotate(78deg) brightness(130%) contrast(101%);
+  transform: scale(1.1);
+}
+
+.trayIcon::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  transition: border-color 0.2s ease;
+}
+
+.trayIcon:hover::after {
+  border-color: var(--terminal-border);
+  box-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
 }
 
 .trayTime {
-  color: #fff;
-  font-size: 11px;
+  color: var(--terminal-text);
+  font-family: var(--font-mono);
+  font-size: 13px;
   font-weight: 600;
-  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 0 5px currentColor;
   white-space: nowrap;
+  letter-spacing: 0.5px;
+}
+
+/* Status Indicator Dot */
+.statusIndicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--status-success);
+  box-shadow: 0 0 8px currentColor;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.2);
+  }
 }
 
 /* Mobile Styles */
 @media (max-width: 768px) {
   .startButton {
-    width: 60px;
+    min-width: 80px;
+    font-size: 12px;
+  }
+
+  .startButton::after {
+    content: 'lh';
   }
 
   .programItem {
     min-width: 100px;
-    max-width: 120px;
+    max-width: 140px;
+    padding: 0 8px;
+  }
+
+  .programItemText {
+    font-size: 11px;
   }
 
   .systemTray {
-    width: 60px;
+    min-width: 120px;
+    padding: 0 8px;
+    gap: 6px;
   }
 
   .trayIcons {
-    gap: 2px;
+    gap: 6px;
   }
 
   .trayIcon {
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
   }
 
   .trayTime {
-    font-size: 9px;
+    font-size: 11px;
   }
 }

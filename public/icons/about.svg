@@ -1,0 +1,18 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Terminal window -->
+  <rect x="10" y="14" width="44" height="36" rx="2" stroke="currentColor" stroke-width="2" fill="none"/>
+  <line x1="10" y1="22" x2="54" y2="22" stroke="currentColor" stroke-width="2"/>
+
+  <!-- Command prompt -->
+  <text x="16" y="34" fill="currentColor" font-family="monospace" font-size="12">$</text>
+
+  <!-- Info symbol -->
+  <circle cx="38" cy="36" r="8" stroke="currentColor" stroke-width="2" fill="none"/>
+  <line x1="38" y1="32" x2="38" y2="36" stroke="currentColor" stroke-width="2"/>
+  <circle cx="38" cy="40" r="1" fill="currentColor"/>
+
+  <!-- Title bar dots -->
+  <circle cx="16" cy="18" r="1.5" fill="currentColor"/>
+  <circle cx="22" cy="18" r="1.5" fill="currentColor"/>
+  <circle cx="28" cy="18" r="1.5" fill="currentColor"/>
+</svg>

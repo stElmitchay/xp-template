@@ -10,6 +10,8 @@ import styles from '@/styles/xp/window.module.css';
 import dynamic from 'next/dynamic';
 
 // Dynamically import application components
+const WorkSession = dynamic(() => import('@/components/applications/WorkSession'));
+const BlockchainStatus = dynamic(() => import('@/components/applications/BlockchainStatus'));
 const AboutMe = dynamic(() => import('@/components/applications/AboutMe'));
 const Resume = dynamic(() => import('@/components/applications/Resume'));
 const Projects = dynamic(() => import('@/components/applications/Projects'));
@@ -20,6 +22,8 @@ interface WindowProps {
 }
 
 const APPLICATION_COMPONENTS: Record<string, React.ComponentType> = {
+  session: WorkSession,
+  blockchain: BlockchainStatus,
   about: AboutMe,
   resume: Resume,
   projects: Projects,
